@@ -8,7 +8,7 @@
 
   home.username = lib.mkDefault (builtins.getEnv "USER");
   home.homeDirectory = lib.mkDefault (
-    if pkgs.stdenv.isDarwin
+    if pkgs.stdenv.hostPlatform.isDarwin
     then "/Users/${config.home.username}"
     else "/home/${config.home.username}"
   );
@@ -45,7 +45,7 @@
     wezterm
     zsh-completions
     zsh-fzf-tab
-  ] ++ lib.optionals pkgs.stdenv.isLinux [
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     xclip
   ] ++ lib.optional (androidCli != null) androidCli;
 
