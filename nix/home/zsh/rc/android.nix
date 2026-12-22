@@ -249,7 +249,7 @@
         echo "No emulator selected."
         return 1
       fi
-      android emulator start "$avd" "$@"
+      android emulator start --cold "$avd" "$@"
     }
 
     # Select an emulator with fzf and stop it (android-cli)
