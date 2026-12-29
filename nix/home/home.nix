@@ -45,6 +45,7 @@
     zsh-completions
     zsh-fzf-tab
   ] ++ [
+    # Workaround: pinned via the nixpkgs-wezterm input, see nix/flake.nix
     weztermPkg
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     xclip

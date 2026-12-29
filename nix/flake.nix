@@ -3,6 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    # Workaround: wezterm fails to build on aarch64-darwin with the current
+    # nixpkgs-unstable and has no cached build, so keep it on the last
+    # revision that has one. Remove this input, weztermFor and weztermPkg once
+    # the Flake Diff workflow reports that the upstream build is cached again.
     nixpkgs-wezterm.url = "github:nixos/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575";
     home-manager = {
       url = "github:nix-community/home-manager";
