@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs-wezterm.url = "github:nixos/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -13,7 +14,7 @@
     };
   };
 
-  outputs = inputs@{ nixpkgs, home-manager, nix-darwin, ... }:
+  outputs = inputs@{ nixpkgs, nixpkgs-wezterm, home-manager, nix-darwin, ... }:
     let
       supportedSystems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
       currentUser = builtins.getEnv "USER";
@@ -36,12 +37,16 @@
            else pkgs.callPackage ./pkgs/android-cli.nix {
              src = builtins.fetchurl { inherit url; };
            };
+      weztermFor = system: nixpkgs-wezterm.legacyPackages.${system}.wezterm;
       mkHomeConfig = system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
         in home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
-          extraSpecialArgs = { androidCli = androidCliFor system; };
+          extraSpecialArgs = {
+            androidCli = androidCliFor system;
+            weztermPkg = weztermFor system;
+          };
           modules = [ ./home/home.nix ];
         };
       mkDarwinConfig = system: username:
@@ -54,7 +59,10 @@
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = false;
-              home-manager.extraSpecialArgs = { androidCli = androidCliFor system; };
+              home-manager.extraSpecialArgs = {
+                androidCli = androidCliFor system;
+                weztermPkg = weztermFor system;
+              };
               home-manager.users.${username} = { pkgs, lib, ... }: {
                 imports = [ ./home/home.nix ];
                 home.username = lib.mkForce username;

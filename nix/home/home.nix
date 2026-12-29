@@ -1,4 +1,4 @@
-{ config, pkgs, lib, androidCli ? null, ... }:
+{ config, pkgs, lib, weztermPkg, androidCli ? null, ... }:
 
 {
   imports = [
@@ -42,9 +42,10 @@
     tree-sitter
     usage
     wget
-    wezterm
     zsh-completions
     zsh-fzf-tab
+  ] ++ [
+    weztermPkg
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     xclip
   ] ++ lib.optional (androidCli != null) androidCli;
