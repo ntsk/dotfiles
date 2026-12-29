@@ -40,13 +40,36 @@ jobs:
         run: |
           nix run 'nixpkgs#nvd' -- diff ./base-profile ./pr-profile > diff.txt 2>&1 || echo "No changes detected" > diff.txt
 
+      # Workaround: remove this step and WEZTERM_PIN_STATUS together with the
+      # nixpkgs-wezterm input in nix/flake.nix
+      - name: Check wezterm pin
+        id: wezterm
+        run: |
+          if ! jq -e '.nodes["nixpkgs-wezterm"]' nix/flake.lock > /dev/null; then
+            exit 0
+          fi
+          rev=$(jq -r '.nodes[.nodes.root.inputs.nixpkgs].locked.rev' nix/flake.lock)
+          out=$(nix eval --raw "github:nixos/nixpkgs/${rev}#legacyPackages.aarch64-darwin.wezterm.outPath")
+          hash=$(basename "$out" | cut -d- -f1)
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://cache.nixos.org/${hash}.narinfo")
+          case "$code" in
+            200) status="✅ \`wezterm\` is cached for aarch64-darwin again. The \`nixpkgs-wezterm\` pin can be removed." ;;
+            404) status="⏳ \`wezterm\` is still not cached for aarch64-darwin. Keep the \`nixpkgs-wezterm\` pin." ;;
+            *) status="⚠️ Could not check the \`wezterm\` cache status (HTTP ${code})." ;;
+          esac
+          echo "status=${status}" >> "$GITHUB_OUTPUT"
+
       - name: Comment on PR
         uses: actions/github-script@v9
+        env:
+          WEZTERM_PIN_STATUS: ${{ steps.wezterm.outputs.status }}
         with:
           script: |
             const fs = require('fs');
             const diff = fs.readFileSync('diff.txt', 'utf8');
-            const body = `## 📦 Package Diff\n\n\`\`\`\n${diff}\n\`\`\``;
+            const pinStatus = process.env.WEZTERM_PIN_STATUS;
+            const pinSection = pinStatus ? `\n\n## 📌 Pinned Packages\n\n${pinStatus}` : '';
+            const body = `## 📦 Package Diff\n\n\`\`\`\n${diff}\n\`\`\`${pinSection}`;
             const prNumber = context.payload.pull_request.number;
 
             const { data: comments } = await github.rest.issues.listComments({
