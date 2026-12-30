@@ -13,12 +13,23 @@ let
   #               queryDir = path to the queries directory within the grammar
   #                          (optional, defaults to "queries"),
   #               inherits = language whose queries to pull in first, via the
-  #                          ";; inherits:" modeline (optional) }
+  #                          ";; inherits:" modeline (optional),
+  #               src = source to build the grammar from instead of the one
+  #                     nixpkgs pins (optional) }
   treesitterLanguages = [
     { pkg = "python"; lang = "python"; }
     { pkg = "ruby"; lang = "ruby"; }
     { pkg = "go"; lang = "go"; }
-    { pkg = "kotlin"; lang = "kotlin"; }
+    {
+      pkg = "kotlin";
+      lang = "kotlin";
+      src = pkgs.fetchFromGitHub {
+        owner = "fwcd";
+        repo = "tree-sitter-kotlin";
+        rev = "d6af96d2e23ef0a8ff5ab512864378cf08fba311";
+        hash = "sha256-2tTfYl++2YheRTF5LP8vNKM2WSoW++q1GS+zBjX4tIw=";
+      };
+    }
     { pkg = "java"; lang = "java"; }
     { pkg = "swift"; lang = "swift"; }
     { pkg = "rust"; lang = "rust"; }
@@ -50,7 +61,8 @@ let
     mkdir -p $out/parser $out/queries
     ${lib.concatMapStringsSep "\n" (e:
       let
-        grammar = pkgs.tree-sitter-grammars."tree-sitter-${e.pkg}";
+        pinned = pkgs.tree-sitter-grammars."tree-sitter-${e.pkg}";
+        grammar = if e ? src then pinned.overrideAttrs (_: { inherit (e) src; }) else pinned;
         queryDir = e.queryDir or "queries";
       in ''
         ln -s ${grammar}/parser $out/parser/${e.lang}.so
