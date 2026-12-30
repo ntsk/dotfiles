@@ -16,9 +16,13 @@
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    tree-sitter-kotlin = {
+      url = "github:fwcd/tree-sitter-kotlin";
+      flake = false;
+    };
   };
 
-  outputs = inputs@{ nixpkgs, nixpkgs-wezterm, home-manager, nix-darwin, ... }:
+  outputs = inputs@{ nixpkgs, nixpkgs-wezterm, home-manager, nix-darwin, tree-sitter-kotlin, ... }:
     let
       supportedSystems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
       currentUser = builtins.getEnv "USER";
@@ -50,6 +54,7 @@
           extraSpecialArgs = {
             androidCli = androidCliFor system;
             weztermPkg = weztermFor system;
+            treeSitterKotlinSrc = tree-sitter-kotlin;
           };
           modules = [ ./home/home.nix ];
         };
@@ -66,6 +71,7 @@
               home-manager.extraSpecialArgs = {
                 androidCli = androidCliFor system;
                 weztermPkg = weztermFor system;
+                treeSitterKotlinSrc = tree-sitter-kotlin;
               };
               home-manager.users.${username} = { pkgs, lib, ... }: {
                 imports = [ ./home/home.nix ];

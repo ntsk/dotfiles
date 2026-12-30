@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, treeSitterKotlinSrc, ... }:
 
 # Basic neovim configuration managed by nix
 # Plugins are managed by lazy.nvim (see nvim/lua/plugins/)
@@ -15,7 +15,10 @@ let
   #               inherits = language whose queries to pull in first, via the
   #                          ";; inherits:" modeline (optional),
   #               src = source to build the grammar from instead of the one
-  #                     nixpkgs pins (optional) }
+  #                     nixpkgs pins (optional),
+  #               replaces = version of the grammar in nixpkgs that src stands
+  #                          in for; a warning says when nixpkgs has moved on
+  #                          (required with src) }
   treesitterLanguages = [
     { pkg = "python"; lang = "python"; }
     { pkg = "ruby"; lang = "ruby"; }
@@ -23,12 +26,8 @@ let
     {
       pkg = "kotlin";
       lang = "kotlin";
-      src = pkgs.fetchFromGitHub {
-        owner = "fwcd";
-        repo = "tree-sitter-kotlin";
-        rev = "d6af96d2e23ef0a8ff5ab512864378cf08fba311";
-        hash = "sha256-2tTfYl++2YheRTF5LP8vNKM2WSoW++q1GS+zBjX4tIw=";
-      };
+      src = treeSitterKotlinSrc;
+      replaces = "0.3.8";
     }
     { pkg = "java"; lang = "java"; }
     { pkg = "swift"; lang = "swift"; }
@@ -62,7 +61,13 @@ let
     ${lib.concatMapStringsSep "\n" (e:
       let
         pinned = pkgs.tree-sitter-grammars."tree-sitter-${e.pkg}";
-        grammar = if e ? src then pinned.overrideAttrs (_: { inherit (e) src; }) else pinned;
+        grammar =
+          if e ? src then
+            lib.warnIf (pinned.version != e.replaces)
+              "nixpkgs now has tree-sitter-${e.pkg} ${pinned.version} instead of ${e.replaces}: check whether its src override in nvim.nix can go"
+              (pinned.overrideAttrs (_: { inherit (e) src; }))
+          else
+            pinned;
         queryDir = e.queryDir or "queries";
       in ''
         ln -s ${grammar}/parser $out/parser/${e.lang}.so

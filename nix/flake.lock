@@ -77,7 +77,24 @@
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-wezterm": "nixpkgs-wezterm"
+        "nixpkgs-wezterm": "nixpkgs-wezterm",
+        "tree-sitter-kotlin": "tree-sitter-kotlin"
+      }
+    },
+    "tree-sitter-kotlin": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793466560,
+        "narHash": "sha256-2tTfYl++2YheRTF5LP8vNKM2WSoW++q1GS+zBjX4tIw=",
+        "owner": "fwcd",
+        "repo": "tree-sitter-kotlin",
+        "rev": "d6af96d2e23ef0a8ff5ab512864378cf08fba311",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fwcd",
+        "repo": "tree-sitter-kotlin",
+        "type": "github"
       }
     }
   },
