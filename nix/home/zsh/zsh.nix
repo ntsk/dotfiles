@@ -12,6 +12,7 @@
     ./rc/docker.nix
     ./rc/k8s.nix
     ./rc/android.nix
+    ./rc/ios.nix
     ./rc/mise.nix
     ./rc/clipboard.nix
     ./rc/dotfiles.nix
