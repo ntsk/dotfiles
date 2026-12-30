@@ -21,6 +21,12 @@ return {
     end,
   },
   {
+    "ntsk/compose-preview.nvim",
+    ft = "kotlin",
+    cmd = "ComposePreview",
+    opts = {},
+  },
+  {
     "gruvw/strudel.nvim",
     build = "npm ci",
     ft = { "strudel" },
