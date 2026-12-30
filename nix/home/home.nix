@@ -49,6 +49,8 @@
     weztermPkg
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     xclip
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+    (pkgs.callPackage ../pkgs/sim-use.nix { })
   ] ++ lib.optional (androidCli != null) androidCli;
 
   programs.git = {
