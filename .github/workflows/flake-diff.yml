@@ -38,7 +38,7 @@ jobs:
       - name: Generate diff with nvd
         id: nvd
         run: |
-          nix run 'nixpkgs#nvd' -- diff ./base-profile ./pr-profile > diff.txt 2>&1 || echo "No changes detected" > diff.txt
+          nix run 'nixpkgs#nvd' -- diff ./base-profile ./pr-profile > diff.txt 2>&1
 
       # Workaround: remove this step and WEZTERM_PIN_STATUS together with the
       # nixpkgs-wezterm input in nix/flake.nix

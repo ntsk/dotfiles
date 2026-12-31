@@ -108,7 +108,7 @@ in
   home.file.".claude" = {
     source = lib.cleanSourceWith {
       src = ../../claude;
-      filter = path: type: path != toString ../../claude/settings.json;
+      filter = path: _type: path != toString ../../claude/settings.json;
     };
     recursive = true;
   };
