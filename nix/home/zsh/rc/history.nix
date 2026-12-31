@@ -5,7 +5,7 @@
   programs.zsh = {
     history = {
       path = "${config.home.homeDirectory}/.zsh_history";
-      size = 1000;
+      size = 100000;
       save = 100000;
       ignoreDups = true;
       extended = true;
