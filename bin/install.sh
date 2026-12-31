@@ -42,5 +42,17 @@ else
 fi
 "$SCRIPTS_DIR/switch.sh"
 
+if [[ "$(uname -s)" == "Linux" ]]; then
+  ZSH_PATH="$HOME/.nix-profile/bin/zsh"
+  if [ -x "$ZSH_PATH" ] && [ "$(getent passwd "$USER" | cut -d: -f7)" != "$ZSH_PATH" ]; then
+    echo ""
+    echo "🚀 Changing login shell to zsh..."
+    if ! grep -qxF "$ZSH_PATH" /etc/shells; then
+      echo "$ZSH_PATH" | sudo tee -a /etc/shells > /dev/null
+    fi
+    sudo chsh -s "$ZSH_PATH" "$USER" || echo "Could not change the login shell; run chsh manually."
+  fi
+fi
+
 echo ""
 echo "🚀 Setup complete!"
