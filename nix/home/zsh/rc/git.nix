@@ -46,16 +46,17 @@
     # Create branches from git tags
     function checkout_all_tags() {
       git fetch --tags --quiet
-      current_branch=$(git branch --show-current)
-      tags=$(git tag 2>/dev/null)
-      tags_array=(''${(f)tags})
+      local current_branch=$(git branch --show-current)
+      local tags=$(git tag 2>/dev/null)
+      local -a tags_array=(''${(f)tags})
+      local tag branch_name
 
       if [ ''${#tags_array[@]} -eq 0 ]; then
         echo "No tags found in the repository."
         return 1
       fi
 
-      new_branches_created=false
+      local new_branches_created=false
 
       for tag in "''${tags_array[@]}"; do
         branch_name="tag-$tag"
