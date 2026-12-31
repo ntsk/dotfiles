@@ -3,7 +3,7 @@ return {
     "thinca/vim-quickrun",
     cmd = "QuickRun",
     keys = {
-      { "<Space>r", "<cmd>QuickRun -input =@+<cr>", desc = "QuickRun with clipboard" },
+      { "<leader>R", "<cmd>QuickRun -input =@+<cr>", desc = "QuickRun with clipboard" },
       { "<leader>r", "<cmd>QuickRun<cr>", desc = "QuickRun" },
     },
     dependencies = { "Shougo/vimproc.vim" },
