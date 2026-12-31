@@ -9,12 +9,15 @@
       VISUAL = "nvim";
       PAGER = "less";
       LANG = "en_US.UTF-8";
-      LC_ALL = "en_US.UTF-8";
       GPG_TTY = "$(tty)";
     };
 
     envExtra = ''
       typeset -gU cdpath fpath mailpath path
+
+      if [[ -x /opt/homebrew/bin/brew ]]; then
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+      fi
 
       path=(
         /nix/var/nix/profiles/default/bin
@@ -29,10 +32,6 @@
 
       if [[ -f "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" ]]; then
         source "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
-      fi
-
-      if [[ "$(uname -m)" == "arm64" ]] && [[ -f /opt/homebrew/bin/brew ]]; then
-        eval $(/opt/homebrew/bin/brew shellenv)
       fi
 
       if [[ "$OSTYPE" == darwin* ]]; then
