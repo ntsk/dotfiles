@@ -25,6 +25,13 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  nix.gc = {
+    automatic = true;
+    interval = { Weekday = 0; Hour = 12; Minute = 0; };
+    options = "--delete-older-than 14d";
+  };
+  nix.optimise.automatic = true;
+
   system.defaults = {
     dock = {
       autohide = true;
