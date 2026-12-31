@@ -8,8 +8,6 @@ return {
       "hrsh7th/cmp-nvim-lsp",
     },
     config = function()
-      require("mason").setup()
-
       local capabilities = vim.lsp.protocol.make_client_capabilities()
       local ok, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
       if ok then

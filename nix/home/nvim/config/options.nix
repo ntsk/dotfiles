@@ -50,9 +50,9 @@
     ensure_dir(view_dir)
 
     opt.backup = true
-    opt.backupdir = backup_dir
+    opt.backupdir = backup_dir .. "//"
     opt.swapfile = true
-    opt.directory = swap_dir
+    opt.directory = swap_dir .. "//"
     opt.undofile = true
     opt.undodir = undo_dir
     opt.viewdir = view_dir

@@ -27,13 +27,8 @@ return {
     end,
     keys = {
       { "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash" },
-      { "S", mode = { "n", "x", "o" }, function() require("flash").treesitter() end, desc = "Flash Treesitter" },
+      { "S", mode = { "n", "o" }, function() require("flash").treesitter() end, desc = "Flash Treesitter" },
     },
-  },
-  {
-    "numToStr/Comment.nvim",
-    event = { "BufReadPost", "BufNewFile" },
-    opts = {},
   },
   {
     "folke/which-key.nvim",
@@ -81,7 +76,7 @@ return {
   },
   {
     "mattn/emmet-vim",
-    ft = { "html", "css", "vue", "jsx", "tsx" },
+    ft = { "html", "css", "vue", "javascriptreact", "typescriptreact" },
   },
   {
     "mechatroner/rainbow_csv",
