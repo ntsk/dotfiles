@@ -14,7 +14,6 @@
     ./rc/android.nix
     ./rc/ios.nix
     ./rc/mise.nix
-    ./rc/clipboard.nix
     ./rc/dotfiles.nix
     ./rc/caffeinate.nix
   ];
