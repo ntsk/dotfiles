@@ -60,6 +60,8 @@ in
     # Workaround: pinned via the nixpkgs-wezterm input, see nix/flake.nix
     weztermPkg
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+    (writeShellScriptBin "pbcopy" ''exec ${xclip}/bin/xclip -selection clipboard "$@"'')
+    (writeShellScriptBin "pbpaste" ''exec ${xclip}/bin/xclip -selection clipboard -o "$@"'')
     xclip
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
     (pkgs.callPackage ../pkgs/sim-use.nix { })
@@ -123,7 +125,7 @@ in
       source = ../../wezterm;
       recursive = true;
     };
-    "tig/config".source = ../../.tigrc;
-    "tmux/tmux.conf".source = ../../.tmux.conf;
+    "tig/config".source = ../../tig/config;
+    "tmux/tmux.conf".source = ../../tmux/tmux.conf;
   };
 }
