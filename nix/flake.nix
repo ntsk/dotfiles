@@ -63,6 +63,7 @@
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = false;
+              home-manager.backupFileExtension = "backup";
               home-manager.extraSpecialArgs = {
                 androidCli = androidCliFor system;
                 weztermPkg = weztermFor system;
@@ -76,6 +77,11 @@
           ];
         };
     in {
+      packages = nixpkgs.lib.genAttrs supportedSystems (system: {
+        home-manager = home-manager.packages.${system}.default;
+      } // nixpkgs.lib.optionalAttrs (nixpkgs.lib.hasSuffix "-darwin" system) {
+        darwin-rebuild = nix-darwin.packages.${system}.default;
+      });
       homeConfigurations = {
         "x86_64-linux" = mkHomeConfig "x86_64-linux";
         "aarch64-linux" = mkHomeConfig "aarch64-linux";

@@ -24,7 +24,7 @@ export NIX_CONFIG="extra-experimental-features = nix-command flakes
 ${NIX_CONFIG:-}"
 
 if [[ "$(uname -s)" == "Darwin" ]]; then
-  sudo sh -c "export USER='$CURRENT_USER' NIX_CONFIG='$NIX_CONFIG'; nix run nix-darwin -- switch --flake '$DOTFILES_DIR/nix#${SYSTEM}' --impure"
+  sudo sh -c "export USER='$CURRENT_USER' NIX_CONFIG='$NIX_CONFIG'; nix run '$DOTFILES_DIR/nix#darwin-rebuild' -- switch --flake '$DOTFILES_DIR/nix#${SYSTEM}' --impure"
 else
-  nix run home-manager -- switch --flake "$DOTFILES_DIR/nix#${SYSTEM}" --impure
+  nix run "$DOTFILES_DIR/nix#home-manager" -- switch -b backup --flake "$DOTFILES_DIR/nix#${SYSTEM}" --impure
 fi
