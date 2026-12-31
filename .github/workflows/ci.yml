@@ -12,9 +12,9 @@ jobs:
     timeout-minutes: 15
     steps:
     - name: checkout
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
     - name: install nix
-      uses: cachix/install-nix-action@v32
+      uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
       with:
         github_access_token: ${{ github.token }}
     - name: deadnix
@@ -31,7 +31,7 @@ jobs:
         os: [macos-latest, ubuntu-latest]
     steps:
     - name: checkout
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         path: dotfiles
     - name: move to home
