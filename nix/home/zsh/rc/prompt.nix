@@ -11,11 +11,8 @@
 
     # Git info configuration
     zstyle ':vcs_info:*' enable git
-    zstyle ':vcs_info:git:*' check-for-changes true
-    zstyle ':vcs_info:git:*' stagedstr '+'
-    zstyle ':vcs_info:git:*' unstagedstr '+'
-    zstyle ':vcs_info:git:*' formats '%c%u %F{8}%b%f'
-    zstyle ':vcs_info:git:*' actionformats '%c%u %F{8}%b%f|%F{1}%a%f'
+    zstyle ':vcs_info:git:*' formats ' %F{8}%b%f'
+    zstyle ':vcs_info:git:*' actionformats ' %F{8}%b%f|%F{1}%a%f'
 
     # Update vcs_info before each prompt
     _update_vcs_info() {
