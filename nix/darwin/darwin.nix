@@ -25,6 +25,15 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  security.pam.services.sudo_local = {
+    touchIdAuth = true;
+    reattach = true;
+  };
+
+  system.activationScripts.postActivation.text = ''
+    sudo -u ${username} /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+  '';
+
   nix.gc = {
     automatic = true;
     interval = { Weekday = 0; Hour = 12; Minute = 0; };
