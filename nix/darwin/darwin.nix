@@ -1,4 +1,4 @@
-{ pkgs, lib, username, ... }:
+{ username, ... }:
 
 {
   system.stateVersion = 5;

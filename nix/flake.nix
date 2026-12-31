@@ -18,7 +18,7 @@
     };
   };
 
-  outputs = inputs@{ nixpkgs, nixpkgs-wezterm, home-manager, nix-darwin, ... }:
+  outputs = { nixpkgs, nixpkgs-wezterm, home-manager, nix-darwin, ... }:
     let
       supportedSystems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
       currentUser = builtins.getEnv "USER";
@@ -68,7 +68,7 @@
                 androidCli = androidCliFor system;
                 weztermPkg = weztermFor system;
               };
-              home-manager.users.${username} = { pkgs, lib, ... }: {
+              home-manager.users.${username} = { lib, ... }: {
                 imports = [ ./home/home.nix ];
                 home.username = lib.mkForce username;
                 home.homeDirectory = lib.mkForce "/Users/${username}";

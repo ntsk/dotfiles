@@ -8,8 +8,9 @@ fi
 DOTFILES_DIR=$HOME/dotfiles
 
 get_nix_system() {
-  local arch=$(uname -m)
-  local os=$(uname -s | tr '[:upper:]' '[:lower:]')
+  local arch os
+  arch=$(uname -m)
+  os=$(uname -s | tr '[:upper:]' '[:lower:]')
   case "$arch" in
     arm64) arch="aarch64" ;;
     x86_64) arch="x86_64" ;;

@@ -2,14 +2,14 @@ name: CI
 
 on: push
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  nix-build:
-    name: nix-build (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+  lint:
+    runs-on: ubuntu-latest
     timeout-minutes: 15
-    strategy:
-      matrix:
-        os: [macos-latest, ubuntu-latest]
     steps:
     - name: checkout
       uses: actions/checkout@v7
@@ -17,16 +17,10 @@ jobs:
       uses: cachix/install-nix-action@v32
       with:
         github_access_token: ${{ github.token }}
-    - name: build
-      run: |
-        SYSTEM=$(uname -m)-$(uname -s | tr '[:upper:]' '[:lower:]')
-        case "$SYSTEM" in
-          arm64-darwin) SYSTEM="aarch64-darwin" ;;
-          x86_64-darwin) SYSTEM="x86_64-darwin" ;;
-          aarch64-linux) SYSTEM="aarch64-linux" ;;
-          x86_64-linux) SYSTEM="x86_64-linux" ;;
-        esac
-        nix build "./nix#homeConfigurations.${SYSTEM}.activationPackage" --impure --print-build-logs --show-trace
+    - name: deadnix
+      run: nix shell --inputs-from ./nix nixpkgs#deadnix -c deadnix --fail nix
+    - name: shellcheck
+      run: nix shell --inputs-from ./nix nixpkgs#shellcheck -c shellcheck --exclude=SC1091 bin/install.sh bin/scripts/*.sh
 
   install-test:
     name: install-test (${{ matrix.os }})
