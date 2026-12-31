@@ -10,8 +10,10 @@
       export ANDROID_HOME=$HOME/Android/Sdk
     fi
 
-    export PATH=$PATH:$ANDROID_HOME/extras/google/instantapps
-    export PATH=$PATH:$(find $ANDROID_HOME/build-tools -maxdepth 1 2>/dev/null | sort | awk 'END{ print $NF }')
+    () {
+      local -a build_tools=($ANDROID_HOME/build-tools/*(N/n))
+      path+=($ANDROID_HOME/extras/google/instantapps $build_tools[-1])
+    }
 
     function _adb-select-device() {
       local devices=($(adb devices | grep -w 'device' | grep -v 'List' | awk '{print $1}'))
@@ -91,7 +93,7 @@
         echo "No device found."
         return 1
       fi
-      package=$(adb -s ''${device} shell pm list package | sed -e s/package:// | fzf)
+      local package=$(adb -s ''${device} shell pm list package | sed -e s/package:// | fzf)
       adb -s ''${device} shell pm clear $package
     }
 
@@ -103,13 +105,14 @@
         return 1
       fi
       local is_debug=$(adb -s ''${device} shell getprop debug.layout)
-      if $is_debug; then
+      if [ "$is_debug" = "true" ]; then
         adb -s ''${device} shell setprop debug.layout false
         echo "Hide layout bounds"
       else
         adb -s ''${device} shell setprop debug.layout true
         echo "Show layout bounds"
       fi
+      adb -s ''${device} shell service call activity 1599295570 > /dev/null
     }
 
     # Switch settings to keep activities
@@ -137,9 +140,10 @@
         return 1
       fi
 
-      DATE=$(date '+%y%m%d%H%M%S')
-      FILE_NAME=record-''${DATE}
-      YOUR_PATH=~/Desktop
+      local DATE=$(date '+%y%m%d%H%M%S')
+      local FILE_NAME=record-''${DATE}
+      local YOUR_PATH=~/Desktop
+      local isFinished convertGif
 
       adb -s ''${device} shell screenrecord --size 1280x720 /sdcard/''${FILE_NAME}.mp4 &
       local pid=$!
@@ -164,6 +168,7 @@
         if [ -z "$alive" ]; then
           break
         fi
+        sleep 0.2
       done
 
       printf "Finished the recording process : $pid\nSending to $YOUR_PATH...\n"
@@ -211,6 +216,7 @@
 
       echo 'Please enter key alias.(default: androiddebugkey) [Press enter]'
       printf '==> '
+      local ks_alias ks_pass
       read ks_alias
 
       if [ -z $ks_alias ]; then
