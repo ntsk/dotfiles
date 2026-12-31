@@ -1,5 +1,11 @@
 { config, pkgs, lib, weztermPkg, androidCli ? null, ... }:
 
+let
+  pinentryProgram =
+    if pkgs.stdenv.hostPlatform.isDarwin
+    then "${pkgs.pinentry_mac}/bin/pinentry-mac"
+    else "${pkgs.pinentry-curses}/bin/pinentry-curses";
+in
 {
   imports = [
     ./zsh/zsh.nix
@@ -32,6 +38,7 @@
     fd
     gh
     ghq
+    gnupg
     google-cloud-sdk
     jq
     mise
@@ -67,10 +74,23 @@
       };
       init.defaultBranch = "main";
       core.editor = "nvim -c 'set fenc=utf-8'";
-      gpg.program = "gpg";
+      gpg.program = "${pkgs.gnupg}/bin/gpg";
       color.ui = "auto";
       ghq.root = "~/.ghq";
+      push.autoSetupRemote = true;
+      pull.rebase = true;
+      fetch.prune = true;
+      rerere.enabled = true;
+      merge.conflictStyle = "zdiff3";
+      diff.algorithm = "histogram";
     };
+  };
+
+  home.file.".gnupg/gpg-agent.conf" = {
+    text = ''
+      pinentry-program ${pinentryProgram}
+    '';
+    force = true;
   };
 
   programs.fzf = {
